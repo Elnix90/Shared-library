@@ -8,8 +8,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.LocalContentColor
@@ -60,6 +63,7 @@ public class DragonGroupScope
 			composed {
 				this
 					.fillMaxWidth()
+					.height(IntrinsicSize.Min)
 					.clip(MaterialTheme.shapes.extraSmall)
 			}
 
@@ -76,9 +80,11 @@ public class DragonGroupScope
 				)
 
 				this
-					.conditional(isFirstHalf) {
-						weight(1f)
-					}.background(animatedBgColor.semiTransparentIfDisabled(enabled))
+					.conditional(
+						condition = isFirstHalf,
+						fallback = { fillMaxHeight() },
+						block = { weight(1f) }
+					).background(animatedBgColor.semiTransparentIfDisabled(enabled))
 					.conditional(clickModifier) { it() }
 					.padding(10.dp)
 			}

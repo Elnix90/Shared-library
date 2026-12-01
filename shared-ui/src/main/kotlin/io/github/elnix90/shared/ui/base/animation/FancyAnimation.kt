@@ -5,7 +5,6 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.tween
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -87,13 +86,13 @@ public class MorphPolygonShape(
 ) : Shape {
 	private val matrix = Matrix()
 
-	@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 	override fun createOutline(
 		size: Size,
 		layoutDirection: LayoutDirection,
 		density: Density
 	): Outline {
 		val path = morph.toPath(progress).asComposePath()
+		matrix.reset()
 		matrix.scale(size.width, size.height)
 		path.transform(matrix)
 		return Outline.Generic(path)

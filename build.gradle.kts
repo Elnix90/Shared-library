@@ -6,7 +6,7 @@ plugins {
 
 allprojects {
 	group = "io.github.elnix90.shared"
-	version = "1.1.2"
+	version = "1.1.3"
 }
 
 subprojects {

@@ -10,6 +10,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
@@ -21,6 +22,7 @@ import io.github.elnix90.shared.ui.base.compositionlocals.LocalFullscreen
 @ExperimentalMaterial3Api
 public fun DragonModalBottomSheet(
 	onDismissRequest: () -> Unit,
+	modifier: Modifier = Modifier,
 	sheetGesturesEnabled: Boolean = true,
 	skipPartiallyExpanded: Boolean = false,
 	content: @Composable ColumnScope.() -> Unit
@@ -30,6 +32,7 @@ public fun DragonModalBottomSheet(
 		sheetGesturesEnabled = sheetGesturesEnabled,
 		sheetState = rememberBottomSheetState(skipPartiallyExpanded),
 		properties = properties,
+		modifier = modifier,
 		contentWindowInsets = {
 			WindowInsets(
 				left = 15.dp,
